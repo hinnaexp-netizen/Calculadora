@@ -1,0 +1,892 @@
+<html lang="pt" class="translated-ltr"><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/content/location/location.js" id="eppiocemhmnlbhjplcgkofciiegomcon"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/extend-native-history-api.js"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/requests.js"></script><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Bahamas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #ADD8E6;
+            min-height: 100vh;
+            padding: 20px;
+            color: #FFFFFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: rgba(255,255,255,0.06);
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+        
+        .header {
+            background: #0000FF;
+            color: #FFFFFF;
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(249, 226, 181, 0.1) 0%, rgba(249, 226, 181, 0) 70%);
+            transform: rotate(30deg);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            position: relative;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background-color: rgba(255,255,255,0.06);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #0000FF;
+        }
+        
+        h2 {
+            color: #FFFFFF;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid rgba(255,255,255,0.08);
+            padding-bottom: 10px;
+        }
+
+        h2 i {
+            color: #491100;
+        }
+        
+        .convenio-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .convenio-option {
+            padding: 12px 20px;
+            background-color: #f9e2b5;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            font-weight: 600;
+            border: 2px solid #e8d5b5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: #491100;
+        }
+        
+        .convenio-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(73, 17, 0, 0.15);
+            border-color: #491100;
+        }
+        
+        .convenio-option.active {
+            background: linear-gradient(135deg, #491100 0%, #3a0e00 100%);
+            color: #f9e2b5;
+            border-color: #491100;
+        }
+
+        .convenio-option i {
+            font-size: 1.2rem;
+        }
+
+        .desconto-info {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            font-weight: normal;
+            opacity: 0.9;
+        }
+        
+        .zerar-section {
+            background: linear-gradient(135deg, #f9e2b5 0%, #f5d9a6 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(73, 17, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e8d5b5;
+        }
+
+        .zerar-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, #491100, #3a0e00);
+        }
+        
+        .zerar-section h3 {
+            margin-bottom: 20px;
+            color: #491100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .zerar-section h3 i {
+            color: #491100;
+        }
+        
+        .valor-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #491100;
+        }
+        
+        .valor-total {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #491100;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .convenio-aplicado {
+            font-style: italic;
+            background: linear-gradient(135deg, #491100 0%, #3a0e00 100%);
+            color: #f9e2b5;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 5px rgba(73, 17, 0, 0.3);
+        }
+        
+        .btn-zerar-tudo {
+            position: absolute;
+            right: 25px;
+            top: 25px;
+            padding: 12px 20px;
+            background: #FF00FF;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+        }
+        
+        .btn-zerar-tudo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(73, 17, 0, 0.4);
+            background: linear-gradient(135deg, #491100 0%, #3a0e00 100%);
+        }
+        
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .produto-card {
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            background-color: rgba(0,0,255,0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .produto-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #491100, #6b2a00);
+            transform: scaleX(0);
+            transition: all 0.3s;
+        }
+
+        .produto-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .produto-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(73, 17, 0, 0.15);
+        }
+        
+        .produto-nome {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #FFFFFF;
+            font-size: 1.1rem;
+        }
+        
+        .produto-preco {
+            color: #FFFFFF;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .produto-controles {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .quantidade {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: rgba(255,255,255,0.04);
+            padding: 5px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .btn-quantidade {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #FF00FF;
+            color: #FFFFFF;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .btn-quantidade:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(73, 17, 0, 0.3);
+        }
+        
+        .quantidade-input {
+            width: 50px;
+            height: 32px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #FFFFFF;
+            background-color: rgba(0,0,0,0.08);
+        }
+        
+        .quantidade-input:focus {
+            outline: none;
+            border-color: #491100;
+            box-shadow: 0 0 0 2px rgba(73, 17, 0, 0.2);
+        }
+        
+        .btn-zerar {
+            padding: 8px 15px;
+            background: #FF00FF;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-zerar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(73, 17, 0, 0.3);
+            background: linear-gradient(135deg, #491100, #3a0e00);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #0000FF;
+            color: #FFFFFF;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .produto-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .produtos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+            
+            .convenio-options {
+                flex-direction: column;
+            }
+            
+            .valor-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn-zerar-tudo {
+                position: static;
+                margin-top: 15px;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .produtos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+        }
+    </style>
+<script bis_use="true" type="text/javascript" charset="utf-8" data-bis-config="[&quot;facebook.com/&quot;,&quot;twitter.com/&quot;,&quot;youtube-nocookie.com/embed/&quot;,&quot;//vk.com/&quot;,&quot;//www.vk.com/&quot;,&quot;linkedin.com/&quot;,&quot;//www.linkedin.com/&quot;,&quot;//instagram.com/&quot;,&quot;//www.instagram.com/&quot;,&quot;//www.google.com/recaptcha/api2/&quot;,&quot;//hangouts.google.com/webchat/&quot;,&quot;//www.google.com/calendar/&quot;,&quot;//www.google.com/maps/embed&quot;,&quot;spotify.com/&quot;,&quot;soundcloud.com/&quot;,&quot;//player.vimeo.com/&quot;,&quot;//disqus.com/&quot;,&quot;//tgwidget.com/&quot;,&quot;//js.driftt.com/&quot;,&quot;friends2follow.com&quot;,&quot;/widget&quot;,&quot;login&quot;,&quot;//video.bigmir.net/&quot;,&quot;blogger.com&quot;,&quot;//smartlock.google.com/&quot;,&quot;//keep.google.com/&quot;,&quot;/web.tolstoycomments.com/&quot;,&quot;moz-extension://&quot;,&quot;chrome-extension://&quot;,&quot;/auth/&quot;,&quot;//analytics.google.com/&quot;,&quot;adclarity.com&quot;,&quot;paddle.com/checkout&quot;,&quot;hcaptcha.com&quot;,&quot;recaptcha.net&quot;,&quot;2captcha.com&quot;,&quot;accounts.google.com&quot;,&quot;www.google.com/shopping/customerreviews&quot;,&quot;buy.tinypass.com&quot;,&quot;gstatic.com&quot;,&quot;secureir.ebaystatic.com&quot;,&quot;docs.google.com&quot;,&quot;contacts.google.com&quot;,&quot;github.com&quot;,&quot;mail.google.com&quot;,&quot;chat.google.com&quot;,&quot;audio.xpleer.com&quot;,&quot;keepa.com&quot;,&quot;static.xx.fbcdn.net&quot;,&quot;sas.selleramp.com&quot;,&quot;1plus1.video&quot;,&quot;console.googletagservices.com&quot;,&quot;//lnkd.demdex.net/&quot;,&quot;//radar.cedexis.com/&quot;,&quot;//li.protechts.net/&quot;,&quot;challenges.cloudflare.com/&quot;,&quot;ogs.google.com&quot;]" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/traffic.js"></script><style type="text/css">/* Copyright 2021 Google Inc. All Rights Reserved. */<br>.goog-te-banner-frame{left:0px;top:0px;height:39px;width:100%;z-index:10000001;position:fixed;border:none;border-bottom:1px solid #6b90da;margin:0;-moz-box-shadow:0 0 8px 1px #999999;-webkit-box-shadow:0 0 8px 1px #999999;box-shadow:0 0 8px 1px #999999;_position:absolute}.goog-te-menu-frame{z-index:10000002;position:fixed;border:none;-moz-box-shadow:0 3px 8px 2px #999999;-webkit-box-shadow:0 3px 8px 2px #999999;box-shadow:0 3px 8px 2px #999999;_position:absolute}.goog-te-ftab-frame{z-index:10000000;border:none;margin:0}.goog-te-gadget{font-family:arial;font-size:11px;color:#666;white-space:nowrap}.goog-te-gadget img{vertical-align:middle;border:none}.goog-te-gadget-simple{background-color:#fff;border-left:1px solid #d5d5d5;border-top:1px solid #9b9b9b;border-bottom:1px solid #e8e8e8;border-right:1px solid #d5d5d5;font-size:10pt;display:inline-block;padding-top:1px;padding-bottom:2px;cursor:pointer;zoom:1;*display:inline}.goog-te-gadget-icon{margin-left:2px;margin-right:2px;width:19px;height:19px;border:none;vertical-align:middle}.goog-te-combo{margin-left:4px;margin-right:4px;vertical-align:baseline;*vertical-align:middle}.goog-te-gadget .goog-te-combo{margin:4px 0}.goog-logo-link,.goog-logo-link:link,.goog-logo-link:visited,.goog-logo-link:hover,.goog-logo-link:active{font-size:12px;font-weight:bold;color:#444;text-decoration:none}.goog-te-banner .goog-logo-link,.goog-close-link{display:block;margin:0px 10px}.goog-te-banner .goog-logo-link{padding-top:2px;padding-left:4px}.goog-te-combo,.goog-te-banner *,.goog-te-ftab *,.goog-te-menu *,.goog-te-menu2 *,.goog-te-balloon *{font-family:arial;font-size:10pt}.goog-te-banner{margin:0;background-color:#e4effb;overflow:hidden}.goog-te-banner img{border:none}.goog-te-banner-content{color:#000}.goog-te-banner-content img{vertical-align:middle}.goog-te-banner-info{color:#666;vertical-align:top;margin-top:0px;font-size:7pt}.goog-te-banner-margin{width:8px}.goog-te-button{border-color:#e7e7e7;border-style:none solid solid none;border-width:0 1px 1px 0}.goog-te-button div{border-color:#cccccc #999999 #999999 #cccccc;border-right:1px solid #999999;border-style:solid;border-width:1px;height:20px}.goog-te-button button{background:transparent;border:none;cursor:pointer;height:20px;overflow:hidden;margin:0;vertical-align:top;white-space:nowrap}.goog-te-button button:active{background:none repeat scroll 0 0 #cccccc}.goog-te-ftab{margin:0px;background-color:#fff;white-space:nowrap}.goog-te-ftab-link{text-decoration:none;font-weight:bold;font-size:10pt;border:1px outset #888;padding:6px 10px;white-space:nowrap;position:absolute;left:0px;top:0px}.goog-te-ftab-link img{margin-left:2px;margin-right:2px;width:19px;height:19px;border:none;vertical-align:middle}.goog-te-ftab-link span{text-decoration:underline;margin-left:2px;margin-right:2px;vertical-align:middle}.goog-float-top .goog-te-ftab-link{padding:2px 2px;border-top-width:0px}.goog-float-bottom .goog-te-ftab-link{padding:2px 2px;border-bottom-width:0px}.goog-te-menu-value{text-decoration:none;color:#0000cc;white-space:nowrap;margin-left:4px;margin-right:4px}.goog-te-menu-value span{text-decoration:underline}.goog-te-menu-value img{margin-left:2px;margin-right:2px}.goog-te-gadget-simple .goog-te-menu-value{color:#000}.goog-te-gadget-simple .goog-te-menu-value span{text-decoration:none}.goog-te-menu{background-color:#ffffff;text-decoration:none;border:2px solid #c3d9ff;overflow-y:scroll;overflow-x:hidden;position:absolute;left:0;top:0}.goog-te-menu-item{padding:3px;text-decoration:none}.goog-te-menu-item,.goog-te-menu-item:link{color:#0000cc;background:#ffffff}.goog-te-menu-item:visited{color:#551a8b}.goog-te-menu-item:hover{background:#c3d9ff}.goog-te-menu-item:active{color:#0000cc}.goog-te-menu2{background-color:#ffffff;text-decoration:none;border:1px solid #6b90da;overflow:hidden;padding:4px}.goog-te-menu2-colpad{width:16px}.goog-te-menu2-separator{margin:6px 0;height:1px;background-color:#aaa;overflow:hidden}.goog-te-menu2-item div,.goog-te-menu2-item-selected div{padding:4px}.goog-te-menu2-item .indicator{display:none}.goog-te-menu2-item-selected .indicator{display:auto}.goog-te-menu2-item-selected .text{padding-left:4px;padding-right:4px}.goog-te-menu2-item,.goog-te-menu2-item-selected{text-decoration:none}.goog-te-menu2-item div,.goog-te-menu2-item:link div,.goog-te-menu2-item:visited div,.goog-te-menu2-item:active div{color:#0000cc;background:#ffffff}.goog-te-menu2-item:hover div{color:#ffffff;background:#3366cc}.goog-te-menu2-item-selected div,.goog-te-menu2-item-selected:link div,.goog-te-menu2-item-selected:visited div,.goog-te-menu2-item-selected:hover div,.goog-te-menu2-item-selected:active div{color:#000;font-weight:bold}.goog-te-balloon{background-color:#ffffff;overflow:hidden;padding:8px;border:none;-moz-border-radius:10px;border-radius:10px}.goog-te-balloon-frame{background-color:#ffffff;border:1px solid #6b90da;-moz-box-shadow:0 3px 8px 2px #999999;-webkit-box-shadow:0 3px 8px 2px #999999;box-shadow:0 3px 8px 2px #999999;-moz-border-radius:8px;border-radius:8px}.goog-te-balloon img{border:none}.goog-te-balloon-text{margin-top:6px}.goog-te-balloon-zippy{margin-top:6px;white-space:nowrap}.goog-te-balloon-zippy *{vertical-align:middle}.goog-te-balloon-zippy .minus{background-image:url(//www.google.com/images/zippy_minus_sm.gif)}.goog-te-balloon-zippy .plus{background-image:url(//www.google.com/images/zippy_plus_sm.gif)}.goog-te-balloon-zippy span{color:#00c;text-decoration:underline;cursor:pointer;margin:0 4px}.goog-te-balloon-form{margin:6px 0 0 0}.goog-te-balloon-form form{margin:0}.goog-te-balloon-form form textarea{margin-bottom:4px;width:100%}.goog-te-balloon-footer{margin:6px 0 4px 0}.goog-te-spinner-pos{z-index:1000;position:fixed;transition-delay:0.6s;left:-1000px;top:-1000px}.goog-te-spinner-animation{background:#ccc;display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:50px;background:#fff url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=) 50% 50% no-repeat;transition:all 0.6s ease-in-out;transform:scale(0.4);opacity:0}.goog-te-spinner-animation-show{transform:scale(0.5);opacity:1}.goog-te-spinner{margin:2px 0 0 2px;animation:goog-te-spinner-rotator 1.4s linear infinite}@keyframes goog-te-spinner-rotator{0%{transform:rotate(0deg)}100%{transform:rotate(270deg)}}.goog-te-spinner-path{stroke-dasharray:187;stroke-dashoffset:0;stroke:#4285f4;transform-origin:center;animation:goog-te-spinner-dash 1.4s ease-in-out infinite}@keyframes goog-te-spinner-dash{0%{stroke-dashoffset:187}50%{stroke-dashoffset:46.75;transform:rotate(135deg)}100%{stroke-dashoffset:187;transform:rotate(450deg)}}#goog-gt-tt html,#goog-gt-tt body,#goog-gt-tt div,#goog-gt-tt span,#goog-gt-tt iframe,#goog-gt-tt h1,#goog-gt-tt h2,#goog-gt-tt h3,#goog-gt-tt h4,#goog-gt-tt h5,#goog-gt-tt h6,#goog-gt-tt p,#goog-gt-tt a,#goog-gt-tt img,#goog-gt-tt ol,#goog-gt-tt ul,#goog-gt-tt li,#goog-gt-tt table,#goog-gt-tt form,#goog-gt-tt tbody,#goog-gt-tt tr,#goog-gt-tt td{margin:0;padding:0;border:0;font-size:100%;font:inherit;vertical-align:baseline;text-align:left;line-height:normal}#goog-gt-tt ol,#goog-gt-tt ul{list-style:none}#goog-gt-tt table{border-collapse:collapse;border-spacing:0}#goog-gt-tt caption,#goog-gt-tt th,#goog-gt-tt td{text-align:left;font-weight:normal}#goog-gt-tt input::-moz-focus-inner{border:0}div#goog-gt-tt{padding:10px 14px}#goog-gt-tt{color:#222;background-color:#ffffff;border:1px solid #eee;box-shadow:0 4px 16px rgba(0,0,0,.2);-moz-box-shadow:0 4px 16px rgba(0,0,0,.2);-webkit-box-shadow:0 4px 16px rgba(0,0,0,.2);display:none;font-family:arial;font-size:10pt;width:420px;padding:12px;position:absolute;z-index:10000}#goog-gt-tt .original-text,.gt-hl-layer{clear:both;font-size:10pt;position:relative;text-align:justify;width:100%}#goog-gt-tt .title{color:#999;font-family:arial,sans-serif;margin:4px 0;text-align:left}#goog-gt-tt .close-button{display:none}#goog-gt-tt .logo{float:left;margin:0px}#goog-gt-tt .activity-links{display:inline-block}#goog-gt-tt .started-activity-container{display:none;width:100%}#goog-gt-tt .activity-root{margin-top:20px}#goog-gt-tt .left{float:left}#goog-gt-tt .right{float:right}#goog-gt-tt .bottom{min-height:15px;position:relative;height:1%}#goog-gt-tt .status-message{background:-moz-linear-gradient(top,#29910d 0%,#20af0e 100%);background:-webkit-linear-gradient(top,#29910d 0%,#20af0e 100%);background:-o-linear-gradient(top,#29910d 0%,#20af0e 100%);background:-ms-linear-gradient(top,#29910d 0%,#20af0e 100%);background:linear-gradient(top,#29910d 0%,#20af0e 100%);background:#29910d;border-radius:4px;-moz-border-radius:4px;-webkit-border-radius:4px;box-shadow:inset 0px 2px 2px #1e6609;-moz-box-shadow:inset 0px 2px 2px #1e6609;-webkit-box-shadow:inset 0px 2px 2px #1e6609;color:white;font-size:9pt;font-weight:bolder;margin-top:12px;padding:6px;text-shadow:1px 1px 1px #1e6609}#goog-gt-tt .activity-link{color:#1155cc;cursor:pointer;font-family:arial;font-size:11px;margin-right:15px;text-decoration:none}#goog-gt-tt textarea{font-family:arial;resize:vertical;width:100%;margin-bottom:10px;-webkit-border-radius:1px;-moz-border-radius:1px;border-radius:1px;border:1px solid #d9d9d9;border-top:1px solid silver;font-size:13px;height:auto;overflow-y:auto;padding:1px}#goog-gt-tt textarea:focus{-webkit-box-shadow:inset 0 1px 2px rgba(0,0,0,0.3);-moz-box-shadow:inset 0 1px 2px rgba(0,0,0,0.3);box-shadow:inset 0 1px 2px rgba(0,0,0,0.3);border:1px solid #4d90fe;outline:none}#goog-gt-tt .activity-cancel{margin-right:10px}#goog-gt-tt .translate-form{min-height:25px;vertical-align:middle;padding-top:8px}#goog-gt-tt .translate-form .activity-form{margin-bottom:5px;margin-bottom:0px}#goog-gt-tt .translate-form .activity-form input{display:inline-block;min-width:54px;*min-width:70px;border:1px solid #dcdcdc;border:1px solid rgba(0,0,0,0.1);text-align:center;color:#444;font-size:11px;font-weight:bold;height:27px;outline:0;padding:0 8px;vertical-align:middle;line-height:27px;margin:0 16px 0 0;box-shadow:0 1px 2px rgba(0,0,0,.1);-moz-box-shadow:0 1px 2px rgba(0,0,0,.1);-webkit-box-shadow:0 1px 2px rgba(0,0,0,.1);-webkit-border-radius:2px;-moz-border-radius:2px;border-radius:2px;-webkit-transition:all 0.218s;-moz-transition:all 0.218s;-o-transition:all 0.218s;transition:all 0.218s;background-color:#f5f5f5;background-image:-webkit-gradient(linear,left top,left bottom,from(#f5f5f5),to(#f1f1f1));background-image:-webkit-linear-gradient(top,#f5f5f5,#f1f1f1);background-image:-moz-linear-gradient(top,#f5f5f5,#f1f1f1);background-image:-ms-linear-gradient(top,#f5f5f5,#f1f1f1);background-image:-o-linear-gradient(top,#f5f5f5,#f1f1f1);background-image:linear-gradient(top,#f5f5f5,#f1f1f1);-webkit-user-select:none;-moz-user-select:none;cursor:default}#goog-gt-tt .translate-form .activity-form input:hover{border:1px solid #c6c6c6;color:#222;-webkit-transition:all 0.0s;-moz-transition:all 0.0s;-o-transition:all 0.0s;transition:all 0.0s;background-color:#f8f8f8;background-image:-webkit-gradient(linear,left top,left bottom,from(#f8f8f8),to(#f1f1f1));background-image:-webkit-linear-gradient(top,#f8f8f8,#f1f1f1);background-image:-moz-linear-gradient(top,#f8f8f8,#f1f1f1);background-image:-ms-linear-gradient(top,#f8f8f8,#f1f1f1);background-image:-o-linear-gradient(top,#f8f8f8,#f1f1f1);background-image:linear-gradient(top,#f8f8f8,#f1f1f1)}#goog-gt-tt .translate-form .activity-form input:active{border:1px solid #c6c6c6;color:#333;background-color:#f6f6f6;background-image:-webkit-gradient(linear,left top,left bottom,from(#f6f6f6),to(#f1f1f1));background-image:-webkit-linear-gradient(top,#f6f6f6,#f1f1f1);background-image:-moz-linear-gradient(top,#f6f6f6,#f1f1f1);background-image:-ms-linear-gradient(top,#f6f6f6,#f1f1f1);background-image:-o-linear-gradient(top,#f6f6f6,#f1f1f1);background-image:linear-gradient(top,#f6f6f6,#f1f1f1)}#goog-gt-tt .translate-form .activity-form input:focus #goog-gt-tt .translate-form .activity-form input.focus #goog-gt-tt .translate-form .activity-form input:active,#goog-gt-tt .translate-form .activity-form input:focus:active,#goog-gt-tt .translate-form .activity-form input:.focus:active{box-shadow:inset 0 0 0 1px rgba(255,255,255,0.5);-webkit-box-shadow:inset 0 0 0 1px rgba(255,255,255,0.5);-moz-box-shadow:inset 0 0 0 1px rgba(255,255,255,0.5)}#goog-gt-tt .translate-form .activity-form input:focus,#goog-gt-tt .translate-form .activity-form input.focus{outline:none;border:1px solid #4d90fe;z-index:4!important}#goog-gt-tt .translate-form .activity-form input.selected{background-color:#eeeeee;background-image:-webkit-gradient(linear,left top,left bottom,from(#eeeeee),to(#e0e0e0));background-image:-webkit-linear-gradient(top,#eeeeee,#e0e0e0);background-image:-moz-linear-gradient(top,#eeeeee,#e0e0e0);background-image:-ms-linear-gradient(top,#eeeeee,#e0e0e0);background-image:-o-linear-gradient(top,#eeeeee,#e0e0e0);background-image:linear-gradient(top,#eeeeee,#e0e0e0);-webkit-box-shadow:inset 0px 1px 2px rgba(0,0,0,0.1);-moz-box-shadow:inset 0px 1px 2px rgba(0,0,0,0.1);box-shadow:inset 0px 1px 2px rgba(0,0,0,0.1);border:1px solid #ccc;color:#333}#goog-gt-tt .translate-form .activity-form input.activity-submit{color:white;border-color:#3079ed;background-color:#4d90fe;background-image:-webkit-gradient(linear,left top,left bottom,from(#4d90fe),to(#4787ed));background-image:-webkit-linear-gradient(top,#4d90fe,#4787ed);background-image:-moz-linear-gradient(top,#4d90fe,#4787ed);background-image:-ms-linear-gradient(top,#4d90fe,#4787ed);background-image:-o-linear-gradient(top,#4d90fe,#4787ed);background-image:linear-gradient(top,#4d90fe,#4787ed)}#goog-gt-tt .translate-form .activity-form input.activity-submit:hover #goog-gt-tt .translate-form .activity-form input.activity-submit:focus,#goog-gt-tt .translate-form .activity-form input.activity-submit.focus #goog-gt-tt .translate-form .activity-form input.activity-submit:active{border-color:#3079ed;background-color:#357ae8;background-image:-webkit-gradient(linear,left top,left bottom,from(#4d90fe),to(#357ae8));background-image:-webkit-linear-gradient(top,#4d90fe,#357ae8);background-image:-moz-linear-gradient(top,#4d90fe,#357ae8);background-image:-ms-linear-gradient(top,#4d90fe,#357ae8);background-image:-o-linear-gradient(top,#4d90fe,#357ae8);background-image:linear-gradient(top,#4d90fe,#357ae8)}#goog-gt-tt .translate-form .activity-form input.activity-submit:hover{box-shadow:inset 0 0 0 1px #fff,0px 1px 1px rgba(0,0,0,0.1);-webkit-box-shadow:inset 0 0 0 1px #fff,0px 1px 1px rgba(0,0,0,0.1);-moz-box-shadow:inset 0 0 0 1px #fff,0px 1px 1px rgba(0,0,0,0.1)}#goog-gt-tt .translate-form .activity-form input:focus,#goog-gt-tt .translate-form .activity-form input.focus,#goog-gt-tt .translate-form .activity-form input:active,#goog-gt-tt .translate-form .activity-form input:hover,#goog-gt-tt .translate-form .activity-form input.activity-submit:focus,#goog-gt-tt .translate-form .activity-form input.activity-submit.focus,#goog-gt-tt .translate-form .activity-form input.activity-submit:active,#goog-gt-tt .translate-form .activity-form input.activity-submit:hover{border-color:#3079ed}#goog-gt-tt .gray{color:#999;font-family:arial,sans-serif}#goog-gt-tt .alt-helper-text{color:#999;font-size:11px;font-family:arial,sans-serif;margin:15px 0px 5px 0px}#goog-gt-tt .alt-error-text{color:#800;display:none;font-size:9pt}.goog-text-highlight{background-color:#c9d7f1;-webkit-box-shadow:2px 2px 4px #9999aa;-moz-box-shadow:2px 2px 4px #9999aa;box-shadow:2px 2px 4px #9999aa;box-sizing:border-box;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;position:relative}#goog-gt-tt .alt-menu.goog-menu{background:#ffffff;border:1px solid #dddddd;-webkit-box-shadow:0px 3px 3px #888;-moz-box-shadow:0px 2px 20px #888;box-shadow:0px 2px 4px #99a;min-width:0;outline:none;padding:0;position:absolute;z-index:2000}#goog-gt-tt .alt-menu .goog-menuitem{cursor:pointer;padding:2px 5px 5px;margin-right:0px;border-style:none}#goog-gt-tt .alt-menu div.goog-menuitem:hover{background:#ddd}#goog-gt-tt .alt-menu .goog-menuitem h1{font-size:100%;font-weight:bold;margin:4px 0px}#goog-gt-tt .alt-menu .goog-menuitem strong{color:#345aad}#goog-gt-tt .goog-submenu-arrow{text-align:right;position:absolute;right:0;left:auto}#goog-gt-tt .goog-menuitem-rtl .goog-submenu-arrow{text-align:left;position:absolute;left:0;right:auto}#goog-gt-tt .gt-hl-text,#goog-gt-tt .trans-target-highlight{background-color:#f1ea00;border-radius:4px;-webkit-border-radius:4px;-moz-border-radius:4px;-moz-box-shadow:rgba(0,0,0,.5) 3px 3px 4px;-webkit-box-shadow:rgba(0,0,0,.5) 3px 3px 4px;box-shadow:rgba(0,0,0,.5) 3px 3px 4px;box-sizing:border-box;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;color:#f1ea00;cursor:pointer;margin:-2px -2px -2px -3px;padding:2px 2px 2px 3px;position:relative}#goog-gt-tt .trans-target-highlight{color:#222}#goog-gt-tt .gt-hl-layer{color:white;position:absolute!important}#goog-gt-tt .trans-target,#goog-gt-tt .trans-target .trans-target-highlight{background-color:#c9d7f1;border-radius:4px 4px 0px 0px;-webkit-border-radius:4px 4px 0px 0px;-moz-border-radius:4px 4px 0px 0px;-moz-box-shadow:rgba(0,0,0,.5) 3px 3px 4px;-webkit-box-shadow:rgba(0,0,0,.5) 3px 3px 4px;box-shadow:rgba(0,0,0,.5) 3px 3px 4px;box-sizing:border-box;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;cursor:pointer;margin:-2px -2px -2px -3px;padding:2px 2px 3px 3px;position:relative}#goog-gt-tt span:focus{outline:none}#goog-gt-tt .trans-edit{background-color:transparent;border:1px solid #4d90fe;border-radius:0em;-webkit-border-radius:0em;-moz-border-radius:0em;margin:-2px;padding:1px}#goog-gt-tt .gt-trans-highlight-l{border-left:2px solid red;margin-left:-2px}#goog-gt-tt .gt-trans-highlight-r{border-right:2px solid red;margin-right:-2px}#goog-gt-tt #alt-input{padding:2px}#goog-gt-tt #alt-input-text{font-size:11px;padding:2px 2px 3px;margin:0;background-color:#fff;color:#333;border:1px solid #d9d9d9;border-top:1px solid #c0c0c0;display:inline-block;vertical-align:top;height:21px;box-sizing:border-box;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;-webkit-border-radius:1px}#goog-gt-tt #alt-input-text:hover{border:1px solid #b9b9b9;border-top:1px solid #a0a0a0;-webkit-box-shadow:inset 0px 1px 2px rgba(0,0,0,0.1);-moz-box-shadow:inset 0px 1px 2px rgba(0,0,0,0.1);box-shadow:inset 0px 1px 2px rgba(0,0,0,0.1)}#goog-gt-tt #alt-input-text:focus{-webkit-box-shadow:inset 0px 1px 2px rgba(0,0,0,0.3);-moz-box-shadow:inset 0px 1px 2px rgba(0,0,0,0.3);box-shadow:inset 0px 1px 2px rgba(0,0,0,0.3);outline:none;border:1px solid #4d90fe}#goog-gt-tt #alt-input-submit{font-size:11px;padding:2px 6px 3px;margin:0 0 0 2px;height:21px}.goog-te-spinner-pos, #goog-gt-tt {display: none;}</style></head>
+<body __processed_93955d94-b9b1-4602-ad21-a91302c5969f__="true" bis_register="W3sibWFzdGVyIjp0cnVlLCJleHRlbnNpb25JZCI6ImVwcGlvY2VtaG1ubGJoanBsY2drb2ZjaWllZ29tY29uIiwiYWRibG9ja2VyU3RhdHVzIjp7IkRJU1BMQVkiOiJkaXNhYmxlZCIsIkZBQ0VCT09LIjoiZGlzYWJsZWQiLCJUV0lUVEVSIjoiZGlzYWJsZWQiLCJSRURESVQiOiJkaXNhYmxlZCIsIlBJTlRFUkVTVCI6ImRpc2FibGVkIiwiSU5TVEFHUkFNIjoiZGlzYWJsZWQiLCJUSUtUT0siOiJkaXNhYmxlZCIsIkxJTktFRElOIjoiZGlzYWJsZWQiLCJDT05GSUciOiJkaXNhYmxlZCJ9LCJ2ZXJzaW9uIjoiMi4wLjMzIiwic2NvcmUiOjIwMDMzfV0=">
+    <div class="container" bis_skin_checked="1">
+        <div class="header" bis_skin_checked="1">
+            <h1><i class="fas fa-calculator"></i> Calculadora Bahamas</h1>
+            <p><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Calcule facilmente os valores dos produtos com descontos de convênio</font></font></p>
+        </div>
+        
+        <div class="content" bis_skin_checked="1">
+            <div class="section" bis_skin_checked="1">
+                <h2><i class="fas fa-handshake"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Convênio do Cliente:</font></font></h2>
+                
+                <div class="convenio-options" bis_skin_checked="1">
+                    <div class="convenio-option active" data-convenio="sem" bis_skin_checked="1">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Sem Convênio</span>
+                        <div class="desconto-info" bis_skin_checked="1">Sem desconto</div>
+                    </div>
+                    <div class="convenio-option" data-convenio="parceria" bis_skin_checked="1">
+                        <i class="fas fa-star"></i>
+                        <span>Parceria</span>
+                        <div class="desconto-info" bis_skin_checked="1">20% de desconto</div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="zerar-section" bis_skin_checked="1">
+                <h3><i class="fas fa-percentage"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Zerar Juros</font></font></h3>
+                <button class="btn-zerar-tudo" id="btn-zerar-tudo">
+                    <i class="fas fa-broom"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Zerar Tudo
+                </font></font></button>
+                <div class="valor-info" bis_skin_checked="1">
+                    <div bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Valor total da compra</font></font></div>
+                    <div bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Convênio Aplicado:</font></font></div>
+                </div>
+                <div class="valor-info" bis_skin_checked="1">
+                    <div class="valor-total" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 0,00</font></font></div>
+                    <div class="convenio-aplicado" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Sem Convênio</font></font></div>
+                </div>
+
+                <div class="valor-info" bis_skin_checked="1">
+                    <div>Painel (–30%)</div>
+                    <div class="valor-painel">R$ 0,00</div>
+                </div>
+
+            </div>
+            
+            <h2><i class="fas fa-pills"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Produtos</font></font></h2>
+            <div class="produtos-grid" id="produtos-grid" bis_skin_checked="1"><div class="produto-card" style="animation-delay: 0s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Cirurgias</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 200.000,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p0" aria-label="Diminuir Cirurgias"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p0" value="0" min="0" data-produto-id="p0" aria-label="Quantidade de Cirurgias">
+                            <button class="btn-quantidade aumentar" data-produto-id="p0" aria-label="Aumentar Cirurgias"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p0" aria-label="Zerar Cirurgias">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div><div class="produto-card" style="animation-delay: 0.05s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Fert in vitro</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 100.000,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p1" aria-label="Diminuir Fert in vitro"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p1" value="0" min="0" data-produto-id="p1" aria-label="Quantidade de Fert in vitro">
+                            <button class="btn-quantidade aumentar" data-produto-id="p1" aria-label="Aumentar Fert in vitro"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p1" aria-label="Zerar Fert in vitro">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div><div class="produto-card" style="animation-delay: 0.1s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Consultas</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 50.000,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p2" aria-label="Diminuir Consultas"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p2" value="0" min="0" data-produto-id="p2" aria-label="Quantidade de Consultas">
+                            <button class="btn-quantidade aumentar" data-produto-id="p2" aria-label="Aumentar Consultas"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p2" aria-label="Zerar Consultas">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div><div class="produto-card" style="animation-delay: 0.15s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">CatZinha</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 30.000,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p3" aria-label="Diminuir CatZinha"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p3" value="0" min="0" data-produto-id="p3" aria-label="Quantidade de CatZinha">
+                            <button class="btn-quantidade aumentar" data-produto-id="p3" aria-label="Aumentar CatZinha"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p3" aria-label="Zerar CatZinha">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div><div class="produto-card" style="animation-delay: 0.2s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Adrenalina</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 7.800,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p4" aria-label="Diminuir Adrenalina"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p4" value="0" min="0" data-produto-id="p4" aria-label="Quantidade de Adrenalina">
+                            <button class="btn-quantidade aumentar" data-produto-id="p4" aria-label="Aumentar Adrenalina"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p4" aria-label="Zerar Adrenalina">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div><div class="produto-card" style="animation-delay: 0.25s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Kit Médico</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 2.300,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p5" aria-label="Diminuir Kit Médico"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p5" value="0" min="0" data-produto-id="p5" aria-label="Quantidade de Kit Médico">
+                            <button class="btn-quantidade aumentar" data-produto-id="p5" aria-label="Aumentar Kit Médico"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p5" aria-label="Zerar Kit Médico">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div><div class="produto-card" style="animation-delay: 0.3s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Bandagem</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 300,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p6" aria-label="Diminuir Bandagem"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p6" value="0" min="0" data-produto-id="p6" aria-label="Quantidade de Bandagem">
+                            <button class="btn-quantidade aumentar" data-produto-id="p6" aria-label="Aumentar Bandagem"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p6" aria-label="Zerar Bandagem">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div><div class="produto-card" style="animation-delay: 0.35s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Analgésico</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 550,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p7" aria-label="Diminuir Analgésico"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p7" value="0" min="0" data-produto-id="p7" aria-label="Quantidade de Analgésico">
+                            <button class="btn-quantidade aumentar" data-produto-id="p7" aria-label="Aumentar Analgésico"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p7" aria-label="Zerar Analgésico">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div><div class="produto-card" style="animation-delay: 0.4s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">No palco</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 550,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p8" aria-label="Diminuir Atadura"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p8" value="0" min="0" data-produto-id="p8" aria-label="Quantidade de Atadura">
+                            <button class="btn-quantidade aumentar" data-produto-id="p8" aria-label="Aumentar Atadura"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p8" aria-label="Zerar Atadura">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div><div class="produto-card" style="animation-delay: 0.45s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Ritmoneary</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 550,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p9" aria-label="Diminuir Ritmoneary"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p9" value="0" min="0" data-produto-id="p9" aria-label="Quantidade de Ritmoneary">
+                            <button class="btn-quantidade aumentar" data-produto-id="p9" aria-label="Aumentar Ritmoneary"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p9" aria-label="Zerar Ritmoneary">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div><div class="produto-card" style="animation-delay: 0.5s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Afundando</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 800,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p10" aria-label="Diminuir Sinkalmy"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p10" value="0" min="0" data-produto-id="p10" aria-label="Quantidade de Sinkalmy">
+                            <button class="btn-quantidade aumentar" data-produto-id="p10" aria-label="Aumentar Sinkalmy"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p10" aria-label="Zerar Sinkalmy">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div><div class="produto-card" style="animation-delay: 0.55s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Tratamento</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 1.800,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p11" aria-label="Diminuir Tratamento"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p11" value="0" min="0" data-produto-id="p11" aria-label="Quantidade de Tratamento">
+                            <button class="btn-quantidade aumentar" data-produto-id="p11" aria-label="Aumentar Tratamento"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p11" aria-label="Zerar Tratamento">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div><div class="produto-card" style="animation-delay: 0.6s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Exames basicos</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 2.500,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p12" aria-label="Diminuir Exames basicos"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p12" value="0" min="0" data-produto-id="p12" aria-label="Quantidade de Exames basicos">
+                            <button class="btn-quantidade aumentar" data-produto-id="p12" aria-label="Aumentar Exames basicos"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p12" aria-label="Zerar Exames basicos">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div><div class="produto-card" style="animation-delay: 0.65s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Exames de Imagem</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 3.000,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p13" aria-label="Diminuir Exames de Imagem"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p13" value="0" min="0" data-produto-id="p13" aria-label="Quantidade de Exames de Imagem">
+                            <button class="btn-quantidade aumentar" data-produto-id="p13" aria-label="Aumentar Exames de Imagem"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p13" aria-label="Zerar Exames de Imagem">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div><div class="produto-card" style="animation-delay: 0.7s;" bis_skin_checked="1">
+                    <div class="produto-nome" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Queimaduras/Gesso</font></font></div>
+                    <div class="produto-preco" bis_skin_checked="1"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">R$ 2.500,00</font></font></div>
+                    <div class="produto-controles" bis_skin_checked="1">
+                        <div class="quantidade" bis_skin_checked="1">
+                            <button class="btn-quantidade diminuir" data-produto-id="p14" aria-label="Diminuir Queimaduras/Gesso"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">-</font></font></button>
+                            <input type="number" class="quantidade-input" id="quantidade-p14" value="0" min="0" data-produto-id="p14" aria-label="Quantidade de Queimaduras/Gesso">
+                            <button class="btn-quantidade aumentar" data-produto-id="p14" aria-label="Aumentar Queimaduras/Gesso"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">+</font></font></button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="p14" aria-label="Zerar Queimaduras/Gesso">
+                            <i class="fas fa-eraser"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Atum
+                        </font></font></button>
+                    </div>
+                </div></div>
+        </div>
+        
+        <div class="footer" bis_skin_checked="1">
+            <p><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Calculadora Bahamas © 2025 - Todos os direitos reservados</font></font></p>
+        </div>
+    </div>
+
+    <script>
+        // Dados dos produtos com id estável (sem espaços)
+        
+        const produtos = [
+            { id: 'p0', nome: "10x10", preco: 500000 },     // R$ 5.000,00
+            { id: 'p1', nome: "5x5", preco: 250000 },       // R$ 2.500,00
+            { id: 'p2', nome: "10x Alc.", preco: 300000 },  // R$ 3.000,00
+            { id: 'p3', nome: "5x Alc.", preco: 150000 },   // R$ 1.500,00
+            { id: 'p4', nome: "Pinky$Blu", preco: 2500000 },// R$ 25.000,00
+            { id: 'p5', nome: "Luffy", preco: 2500000 },    // R$ 25.000,00
+        ];
+
+
+        // Elementos DOM
+        const produtosGrid = document.getElementById('produtos-grid');
+        const convenioOptions = document.querySelectorAll('.convenio-option');
+        const valorTotalElement = document.querySelector('.valor-total');
+        const convenioAplicadoElement = document.querySelector('.convenio-aplicado');
+        const btnZerarTudo = document.getElementById('btn-zerar-tudo');
+        
+        // Estado da aplicação usando ids estáveis
+        let carrinho = {};
+        let convenioAtual = 'sem';
+        
+        // Inicializar carrinho por id
+        produtos.forEach(produto => {
+            carrinho[produto.id] = 0;
+        });
+        
+        // Renderizar produtos (usa produto.id para ids/data-attributes)
+        function renderizarProdutos() {
+            produtosGrid.innerHTML = '';
+            
+            produtos.forEach((produto, index) => {
+                const produtoCard = document.createElement('div');
+                produtoCard.className = 'produto-card';
+                produtoCard.style.animationDelay = `${index * 0.05}s`;
+                
+                produtoCard.innerHTML = `
+                    <div class="produto-nome">${produto.nome}</div>
+                    <div class="produto-preco">R$ ${formatarPreco(produto.preco)}</div>
+                    <div class="produto-controles">
+                        <div class="quantidade">
+                            <button class="btn-quantidade diminuir" data-produto-id="${produto.id}" aria-label="Diminuir ${produto.nome}">-</button>
+                            <input type="number" class="quantidade-input" id="quantidade-${produto.id}" value="0" min="0" data-produto-id="${produto.id}" aria-label="Quantidade de ${produto.nome}">
+                            <button class="btn-quantidade aumentar" data-produto-id="${produto.id}" aria-label="Aumentar ${produto.nome}">+</button>
+                        </div>
+                        <button class="btn-zerar" data-produto-id="${produto.id}" aria-label="Zerar ${produto.nome}">
+                            <i class="fas fa-eraser"></i> Zerar
+                        </button>
+                    </div>
+                `;
+                
+                produtosGrid.appendChild(produtoCard);
+            });
+            
+            adicionarEventListeners();
+        }
+        
+        function adicionarEventListeners() {
+            document.querySelectorAll('.aumentar').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-produto-id');
+                    carrinho[id]++;
+                    atualizarQuantidade(id);
+                    calcularTotal();
+                });
+            });
+            
+            document.querySelectorAll('.diminuir').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-produto-id');
+                    if (carrinho[id] > 0) {
+                        carrinho[id]--;
+                        atualizarQuantidade(id);
+                        calcularTotal();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.btn-zerar').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-produto-id');
+                    carrinho[id] = 0;
+                    atualizarQuantidade(id);
+                    calcularTotal();
+                });
+            });
+            
+            // Adicionar event listeners para os campos de entrada
+            document.querySelectorAll('.quantidade-input').forEach(input => {
+                input.addEventListener('input', () => {
+                    const id = input.getAttribute('data-produto-id');
+                    let valor = parseInt(input.value) || 0;
+                    
+                    // Garantir que o valor não seja negativo
+                    if (valor < 0) {
+                        valor = 0;
+                        input.value = 0;
+                    }
+                    
+                    carrinho[id] = valor;
+                    calcularTotal();
+                });
+                
+                // Adicionar evento para quando o campo perde o foco
+                input.addEventListener('blur', () => {
+                    const id = input.getAttribute('data-produto-id');
+                    let valor = parseInt(input.value) || 0;
+                    
+                    // Garantir que o valor não seja negativo
+                    if (valor < 0) {
+                        valor = 0;
+                        input.value = 0;
+                    }
+                    
+                    carrinho[id] = valor;
+                    atualizarQuantidade(id);
+                    calcularTotal();
+                });
+            });
+        }
+        
+        function atualizarQuantidade(id) {
+            const elemento = document.getElementById(`quantidade-${id}`);
+            if (elemento) {
+                elemento.value = carrinho[id];
+            }
+        }
+        
+        
+        function calcularTotal() {
+            let total = 0;
+            produtos.forEach(produto => {
+                const quantidade = carrinho[produto.id] || 0;
+                total += produto.preco * quantidade;
+            });
+
+            let desconto = 0;
+            let textoConvenio = '';
+            switch(convenioAtual) {
+                case 'parceria':
+                    desconto = 0.20;
+                    textoConvenio = 'Parceria';
+                    break;
+                default:
+                    desconto = 0;
+                    textoConvenio = 'Sem Convênio';
+            }
+
+            total = total * (1 - desconto);
+            if (isNaN(total)) total = 0;
+
+            // painel = 30% do total final
+            const painel = total * 0.30;
+
+            valorTotalElement.textContent = `R$ ${formatarPreco(total)}`;
+            convenioAplicadoElement.textContent = textoConvenio;
+
+            // Update painel display (if present)
+            const painelEl = document.querySelector('.valor-painel');
+            if (painelEl) painelEl.textContent = `R$ ${formatarPreco(painel)}`;
+        }
+);
+            
+            let desconto = 0;
+            let textoConvenio = '';
+            switch(convenioAtual) {
+                case 'plano':
+                    desconto = 0.2;
+                    textoConvenio = 'Plano Médico';
+                    break;
+                case 'parceria':
+                    desconto = 0.15;
+                    textoConvenio = 'Parceria';
+                    break;
+                default:
+                    desconto = 0;
+                    textoConvenio = 'Sem Convênio';
+            }
+            
+            total = total * (1 - desconto);
+            if (isNaN(total)) total = 0;
+            
+            valorTotalElement.textContent = `R$ ${formatarPreco(total)}`;
+            convenioAplicadoElement.textContent = textoConvenio;
+        }
+        
+        function formatarPreco(preco) {
+            if (isNaN(preco) || preco === null || preco === undefined) preco = 0;
+            return (preco / 100).toLocaleString('pt-BR', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+        
+        function zerarTudo() {
+            produtos.forEach(produto => {
+                carrinho[produto.id] = 0;
+                atualizarQuantidade(produto.id);
+            });
+            
+            convenioOptions.forEach(opt => opt.classList.remove('active'));
+            convenioOptions[0].classList.add('active');
+            convenioAtual = 'sem';
+            
+            calcularTotal();
+        }
+        
+        renderizarProdutos();
+        calcularTotal();
+        
+        convenioOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                convenioOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                convenioAtual = option.getAttribute('data-convenio');
+                calcularTotal();
+            });
+        });
+        
+        btnZerarTudo.addEventListener('click', zerarTudo);
+    </script><div id="goog-gt-tt" class="skiptranslate" dir="ltr" bis_skin_checked="1"><div style="padding: 8px;" bis_skin_checked="1"><div bis_skin_checked="1"><div class="logo" bis_skin_checked="1"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=" width="20" height="20" alt="Google Translate"></div></div></div><div class="top" style="padding: 8px; float: left; width: 100%;" bis_skin_checked="1"><h1 class="title gray">Original text</h1></div><div class="middle" style="padding: 8px;" bis_skin_checked="1"><div class="original-text" bis_skin_checked="1"></div></div><div class="bottom" style="padding: 8px;" bis_skin_checked="1"><div class="activity-links" bis_skin_checked="1"><span class="activity-link">Contribute a better translation</span><span class="activity-link"></span></div><div class="started-activity-container" bis_skin_checked="1"><hr style="color: #CCC; background-color: #CCC; height: 1px; border: none;"><div class="activity-root" bis_skin_checked="1"></div></div></div><div class="status-message" bis_skin_checked="1" style="display: none;"></div></div>
+
+
+
+
+
+<div class="goog-te-spinner-pos" bis_skin_checked="1"><div class="goog-te-spinner-animation" bis_skin_checked="1"><svg xmlns="http://www.w3.org/2000/svg" class="goog-te-spinner" width="96px" height="96px" viewBox="0 0 66 66"><circle class="goog-te-spinner-path" fill="none" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="30"></circle></svg></div></div></body></html>
